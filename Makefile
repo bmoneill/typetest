@@ -3,32 +3,35 @@ include config.mk
 BIN=typetest
 
 SRC=typetest.c
+OBJ=$(SRC:.c=.o)
+
+DEST=$(if $(DESTDIR),$(DESTDIR)/)$(PREFIX)/bin
 
 all: $(BIN)
 
-$(BIN): $(SRC)
+$(BIN): $(OBJ)
 	$(LD) $(LDFLAGS) $^ -o $@
 
 %.o: %.c
-	$(CC) -c $(CFLAGS) -o $@ $^
+	$(CC) -c $(CFLAGS) $(CPPFLAGS) -o $@ $^
 
 clean:
-	rm -f $(wildcard src/*.o) $(BIN)
+	rm -f $(OBJ) $(BIN)
 
 dist:
 	mkdir -p $(BIN)-$(VERSION)
 	cp -rf $(BIN).c test.c README.md LICENSE config.mk Makefile $(BIN)-$(VERSION)
 	tar -cf $(BIN)-$(VERSION).tar $(BIN)-$(VERSION)
-	gzip $(BIN)-$(VERSION).tar
+	gzip -f $(BIN)-$(VERSION).tar
 	rm -rf $(BIN)-$(VERSION)
 
-install:
-	mkdir -p $(DESTDIR)/$(PREFIX)/bin
-	cp -f $(BIN) $(DESTDIR)$(PREFIX)/bin/$(BIN)
-	chmod 755 $(DESTDIR)$(PREFIX)/bin/$(BIN)
+install: $(BIN)
+	mkdir -p $(DEST)
+	cp -f $(BIN) $(DEST)/$(BIN)
+	chmod 755 $(DEST)/$(BIN)
 
 uninstall:
-	rm -f $(DESTDIR)/$(PREFIX)/bin/$(BIN)
+	rm -f $(DEST)/$(BIN)
 
 .PHONY: all clean dist install uninstall
 
