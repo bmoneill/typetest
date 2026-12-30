@@ -3,17 +3,18 @@ include config.mk
 BIN=typetest
 
 SRC=typetest.c
+OBJ=$(SRC:.c=.o)
 
 all: $(BIN)
 
-$(BIN): $(SRC)
+$(BIN): $(OBJ)
 	$(LD) $(LDFLAGS) $^ -o $@
 
 %.o: %.c
-	$(CC) -c $(CFLAGS) -o $@ $^
+	$(CC) -c $(CFLAGS) $(CPPFLAGS) -o $@ $^
 
 clean:
-	rm -f $(wildcard src/*.o) $(BIN)
+	rm -f $(OBJ) $(BIN)
 
 dist:
 	mkdir -p $(BIN)-$(VERSION)
@@ -22,7 +23,7 @@ dist:
 	gzip $(BIN)-$(VERSION).tar
 	rm -rf $(BIN)-$(VERSION)
 
-install:
+install: $(BIN)
 	mkdir -p $(DESTDIR)/$(PREFIX)/bin
 	cp -f $(BIN) $(DESTDIR)$(PREFIX)/bin/$(BIN)
 	chmod 755 $(DESTDIR)$(PREFIX)/bin/$(BIN)
