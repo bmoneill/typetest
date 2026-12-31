@@ -22,5 +22,5 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y cppcheck
       - run: >
           cppcheck --std=c99 --enable=warning,style,performance,portability
-          --error-exitcode=1 --suppress=missingIncludeSystem
+          --error-exitcode=1 --inline-suppr --suppress=missingIncludeSystem
           -D_XOPEN_SOURCE=700 typetest.c test.c
