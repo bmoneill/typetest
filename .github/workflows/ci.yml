@@ -15,6 +15,17 @@ jobs:
       - uses: actions/checkout@v7
       - run: make
       - run: make test
+      - run: sudo apt-get update && sudo apt-get install -y lcov
+      # Rebuild the tests unoptimized and instrumented for coverage
+      - run: make test CFLAGS="-Werror -std=c99 -pedantic -g -O0 --coverage"
+      # Report on the program only, not on the tests themselves
+      - run: |
+          lcov --capture --directory . --output-file all.info
+          lcov --extract all.info '*/typetest.c' --output-file lcov.info
+      - uses: coverallsapp/github-action@v2
+        with:
+          file: lcov.info
+          format: lcov
   sanitize:
     runs-on: ubuntu-latest
     env:
