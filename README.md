@@ -1,5 +1,7 @@
 # typetest: A typing speed tester
 
+[![Coverage Status](https://coveralls.io/repos/github/bmoneill/typetest/badge.svg?branch=main)](https://coveralls.io/github/bmoneill/typetest?branch=main)
+
 Prints a file line by line and has the user reproduce each one.
 It prints WPM, CPM, number of mistakes, and total time.
 
