@@ -15,6 +15,16 @@ jobs:
       - uses: actions/checkout@v7
       - run: make
       - run: make test
+  sanitize:
+    runs-on: ubuntu-latest
+    env:
+      SANITIZE_CC: cc -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer
+    steps:
+      - uses: actions/checkout@v7
+      - run: make test CC="$SANITIZE_CC"
+      # The tests replace main(), so run the program itself too
+      - run: make CC="$SANITIZE_CC"
+      - run: printf 'typetest\n' | ./typetest README.md
   lint:
     runs-on: ubuntu-latest
     steps:
