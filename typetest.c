@@ -28,6 +28,7 @@ static size_t text_length(const char *, size_t);
 static double elapsed_time(const struct timespec *, const struct timespec *);
 static double per_minute(unsigned int, double);
 
+/* cppcheck-suppress constParameter ; keep the standard signature of main */
 int main(int argc, char *argv[]) {
 	FILE *fp;
 	result_t r = {0};
@@ -77,7 +78,7 @@ static int replication_test(FILE *fp, FILE *in, result_t *r) {
 	struct timespec start = {0}, stop = {0};
 	size_t lineSize = 0, typedSize = 0;
 	char *line = NULL, *typed = NULL;
-	ssize_t lineRead, typedRead;
+	ssize_t lineRead;
 	int lines = 0, done = 0;
 
 	while (!done && (lineRead = getline(&line, &lineSize, fp)) != -1) {
@@ -91,7 +92,7 @@ static int replication_test(FILE *fp, FILE *in, result_t *r) {
 			clock_gettime(CLOCK_MONOTONIC, &start);
 		}
 
-		typedRead = getline(&typed, &typedSize, in);
+		ssize_t typedRead = getline(&typed, &typedSize, in);
 		clock_gettime(CLOCK_MONOTONIC, &stop);
 		if (typedRead != -1) {
 			typedLen = text_length(typed, typedRead);
